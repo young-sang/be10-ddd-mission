@@ -8,6 +8,7 @@ import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
+import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
@@ -43,8 +44,8 @@ public class MarketFacade {
     }
 
     @Transactional
-    public RsData<Cart> createCart(MarketMember member){
-        return marketCreateCartUseCase.create(member);
+    public RsData<Cart> createCart(MarketMemberDto memberDto){
+        return marketCreateCartUseCase.create(memberDto);
     }
 
     @Transactional
@@ -52,4 +53,8 @@ public class MarketFacade {
         return marketSupport.findProductById(id);
     }
 
+    @Transactional(readOnly = true)
+    public Cart findCartByMarketMember(MarketMember member){
+        return marketSupport.findCartByMarketMember(member);
+    }
 }

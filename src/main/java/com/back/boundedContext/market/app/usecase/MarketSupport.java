@@ -1,7 +1,9 @@
 package com.back.boundedContext.market.app.usecase;
 
+import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
+import com.back.boundedContext.market.out.MarketCartRepository;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
 import com.back.global.exception.DomainException;
@@ -14,6 +16,7 @@ public class MarketSupport {
 
     private final MarketProductRepository marketProductRepository;
     private final MarketMemberRepository marketMemberRepository;
+    private final MarketCartRepository marketCartRepository;
 
     public long count(){
         return marketProductRepository.count();
@@ -24,6 +27,10 @@ public class MarketSupport {
     }
 
     public Product findProductById(int id){
-        return marketProductRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "상품을 찾을 수 없습니다."));
+        return marketProductRepository.findById(id).orElseThrow(() -> new DomainException("404-2", "상품을 찾을 수 없습니다."));
+    }
+
+    public Cart findCartByMarketMember(MarketMember member){
+        return marketCartRepository.findByMarketMember(member).orElseThrow(() -> new DomainException("401-3", "장바구니를 찾을 수 없습니다."));
     }
 }

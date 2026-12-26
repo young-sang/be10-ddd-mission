@@ -1,6 +1,7 @@
 package com.back.boundedContext.member.app;
 
 import com.back.boundedContext.member.app.usecase.MemberGetRandomSecureTipUseCase;
+import com.back.boundedContext.member.app.usecase.MemberIncreaseActivityScoreUseCase;
 import com.back.boundedContext.member.app.usecase.MemberJoinUseCase;
 import com.back.boundedContext.member.app.usecase.MemberSupport;
 import com.back.boundedContext.member.domain.Member;
@@ -18,6 +19,7 @@ public class MemberFacade {
     private final MemberJoinUseCase memberJoinUseCase;
     private final MemberSupport memberSupport;
     private final MemberGetRandomSecureTipUseCase memberGetRandomSecureTipUseCase;
+    private final MemberIncreaseActivityScoreUseCase memberIncreaseActivityScoreUseCase;
 
     @Transactional
     public RsData<Member> join(String username, String password, String nickname){
@@ -37,4 +39,11 @@ public class MemberFacade {
     public String getRandomSecureTip(){
         return memberGetRandomSecureTipUseCase.getRandomSecureTip();
     }
+
+
+    @Transactional
+    public int increaseActivityScore(int memberId, int score) {
+        return memberIncreaseActivityScoreUseCase.increase(memberId, score);
+    }
+
 }

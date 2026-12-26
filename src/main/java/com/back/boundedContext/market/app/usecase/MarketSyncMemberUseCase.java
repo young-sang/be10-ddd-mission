@@ -4,7 +4,6 @@ import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
-import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -25,13 +24,12 @@ public class MarketSyncMemberUseCase {
                 memberDto.getCreateDate(),
                 memberDto.getModifyDate(),
                 memberDto.getUsername(),
-                "",
                 memberDto.getNickname(),
                 memberDto.getActivityScore()
         ));
 
         if(isNew){
-            eventPublisher.publish(new MarketMemberCreatedEvent(new MarketMemberDto(member)));
+            eventPublisher.publish(new MarketMemberCreatedEvent(member.toDto()));
         }
         return new RsData<>("201-3", "맴버 복사 저장 완료", member);
 

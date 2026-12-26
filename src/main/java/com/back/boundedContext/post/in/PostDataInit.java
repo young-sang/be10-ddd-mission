@@ -68,16 +68,16 @@ public class PostDataInit {
 
         if (post1.hasComments()) return;
 
-        post1.addComment(user1Member, "댓글1");
-        post1.addComment(user2Member, "댓글2");
-        post1.addComment(user3Member, "댓글3");
+        postFacade.writeComment(1, user1Member, "댓글1");
+        postFacade.writeComment(1, user2Member, "댓글2");
+        postFacade.writeComment(1, user3Member, "댓글3");
 
-        post2.addComment(user2Member, "댓글4");
-        post2.addComment(user2Member, "댓글5");
+        postFacade.writeComment(2, user2Member, "댓글4");
+        postFacade.writeComment(2, user2Member, "댓글5");
 
-        post3.addComment(user3Member, "댓글6");
-        post3.addComment(user3Member, "댓글7");
+        postFacade.writeComment(3, user3Member, "댓글6");
+        postFacade.writeComment(3, user3Member, "댓글7");
 
-        post4.addComment(user1Member, "댓글8");
+        postFacade.writeComment(4, user1Member, "댓글8");
     }
 }

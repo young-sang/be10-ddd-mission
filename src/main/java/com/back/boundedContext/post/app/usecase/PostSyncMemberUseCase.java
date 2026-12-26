@@ -18,7 +18,6 @@ public class PostSyncMemberUseCase {
                 memberDto.getCreateDate(),
                 memberDto.getModifyDate(),
                 memberDto.getUsername(),
-                "",
                 memberDto.getNickname(),
                 memberDto.getActivityScore()
         ));

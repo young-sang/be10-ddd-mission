@@ -1,7 +1,6 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.app.MemberFacade;
-import com.back.boundedContext.member.domain.Member;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -19,17 +18,12 @@ public class MemberEventListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(PostCreatedEvent event){
-        Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
-
-
-        member.increaseActivityScore(3);
+        memberFacade.increaseActivityScore(event.getPost().getAuthorId(), 3);
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event){
-        Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
-
-        member.increaseActivityScore(1);
+        memberFacade.increaseActivityScore(event.getPostComment().getAuthorId(), 1);
     }
 }

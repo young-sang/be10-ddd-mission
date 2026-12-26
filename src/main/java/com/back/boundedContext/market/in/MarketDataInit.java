@@ -92,9 +92,9 @@ public class MarketDataInit {
         MarketMember user2Member = marketFacade.findMemberByUsername("user2");
         MarketMember user3Member = marketFacade.findMemberByUsername("user3");
 
-        Cart cart1 = marketFacade.createCart(user1Member).getData();
-        Cart cart2 = marketFacade.createCart(user2Member).getData();
-        Cart cart3 = marketFacade.createCart(user3Member).getData();
+        Cart cart1 = marketFacade.findCartByMarketMember(user1Member);
+        Cart cart2 = marketFacade.findCartByMarketMember(user2Member);
+        Cart cart3 = marketFacade.findCartByMarketMember(user3Member);
 
         Product product1 = marketFacade.findProductById(1);
         Product product2 = marketFacade.findProductById(2);

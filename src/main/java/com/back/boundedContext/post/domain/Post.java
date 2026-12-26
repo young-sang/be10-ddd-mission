@@ -1,8 +1,7 @@
 package com.back.boundedContext.post.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
-import com.back.shared.post.dto.PostCommentDto;
-import com.back.shared.post.event.PostCommentCreatedEvent;
+import com.back.shared.post.dto.PostDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,16 +31,17 @@ public class Post extends BaseIdAndTime {
     }
 
     public PostComment addComment(PostMember author, String content){
-        PostComment postComment = new PostComment(this, author, content);
-        comments.add(postComment);
+        PostComment comment = new PostComment(this, author, content);
+        comments.add(comment);
 
-        publishEvent(new PostCommentCreatedEvent(new PostCommentDto(postComment)));
-        return postComment;
+        return comment;
     }
 
     public boolean hasComments(){
         return !comments.isEmpty();
     }
 
-
+    public PostDto toDto(){
+        return new PostDto(getId(), getCreateDate(), getModifyDate(), getAuthor().getId(), getAuthor().getNickname(), getTitle(), getContent());
+    }
 }

@@ -20,7 +20,7 @@ public class PostSupport {
 
     public PostDto findByIdDto(int id) {
         Post post = postRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "POST를 찾을 수 없습니다."));
-        return new PostDto(post);
+        return post.toDto();
     }
 
     public Post findById(int id) {
@@ -33,7 +33,7 @@ public class PostSupport {
     }
 
     public List<PostDto> findAllDto() {
-        return postRepository.findAll().stream().map(PostDto::new).toList();
+        return postRepository.findAll().stream().map(Post::toDto).toList();
     }
 
     public Optional<PostMember> findByUsername(String username){

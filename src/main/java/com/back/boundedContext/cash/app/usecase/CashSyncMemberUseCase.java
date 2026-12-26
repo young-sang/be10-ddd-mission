@@ -4,7 +4,6 @@ import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
-import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -27,13 +26,12 @@ public class CashSyncMemberUseCase {
                 memberDto.getCreateDate(),
                 memberDto.getModifyDate(),
                 memberDto.getUsername(),
-                "",
                 memberDto.getNickname(),
                 memberDto.getActivityScore()
         ));
 
         if(isNew){
-            eventPublisher.publish(new CashMemberCreatedEvent(new CashMemberDto(cashMember)));
+            eventPublisher.publish(new CashMemberCreatedEvent(cashMember.toDto()));
         }
         return new RsData<>("201-3", "맴버 복사 저장 완료", cashMember);
     }

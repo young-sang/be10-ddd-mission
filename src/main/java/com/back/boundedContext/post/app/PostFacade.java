@@ -2,8 +2,10 @@ package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.post.app.usecase.PostSupport;
 import com.back.boundedContext.post.app.usecase.PostSyncMemberUseCase;
+import com.back.boundedContext.post.app.usecase.PostWriteCommentUseCase;
 import com.back.boundedContext.post.app.usecase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostComment;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberDto;
@@ -21,6 +23,7 @@ public class PostFacade {
     private final PostWriteUseCase postWriteUseCase;
     private final PostSupport postSupport;
     private final PostSyncMemberUseCase postSyncMemberUseCase;
+    private final PostWriteCommentUseCase postWriteCommentUseCase;
 
 
     @Transactional
@@ -61,5 +64,10 @@ public class PostFacade {
     @Transactional
     public RsData<PostMember> syncMember(MemberDto  memberDto){
         return postSyncMemberUseCase.syncMember(memberDto);
+    }
+
+    @Transactional
+    public PostComment writeComment(int postId, PostMember author, String content){
+        return postWriteCommentUseCase.write(postId, author, content);
     }
 }
